@@ -1,292 +1,242 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <!-- Character Set & Mobile Viewport Setup -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seven Network ($SEVEN) | Cosmic Crypto Ecosystem</title>
-    
-    <!-- External Dependencies: Tailwind CDN, Google Fonts, FontAwesome -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Tailwind Custom Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Space Grotesk', 'sans-serif'],
-                        heading: ['Rajdhani', 'sans-serif'],
-                    },
-                    colors: {
-                        cosmic: {
-                            900: '#06040d',
-                            800: '#0f0a1c',
-                            700: '#1a122e',
-                            gold: '#f3ba2f',
-                            purple: '#8b5cf6',
-                            cyan: '#06b6d4',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Custom CSS Styles & Animations -->
-    <style>
-        /* Cosmic Background Gradients */
-        body {
-            background-color: #06040d;
-            background-image: 
-                radial-gradient(at 10% 10%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
-                radial-gradient(at 90% 20%, rgba(6, 182, 212, 0.15) 0px, transparent 50%),
-                radial-gradient(at 50% 80%, rgba(243, 186, 47, 0.1) 0px, transparent 50%);
-            background-attachment: fixed;
-        }
-
-        /* Glassmorphism Components */
-        .glass-card {
-            background: rgba(15, 10, 28, 0.65);
-            -webkit-backdrop-filter: blur(16px);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .glass-nav {
-            background: rgba(6, 4, 13, 0.75);
-            -webkit-backdrop-filter: blur(20px);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        /* Glow Effects & Borders */
-        .neon-border-cyan {
-            border: 1px solid rgba(6, 182, 212, 0.4);
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
-        }
-
-        .neon-border-gold {
-            border: 1px solid rgba(243, 186, 47, 0.4);
-            box-shadow: 0 0 15px rgba(243, 186, 47, 0.15);
-        }
-
-        .glow-effect {
-            filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.35));
-        }
-
-        /* Floating Logo Keyframe Animation */
-        @keyframes float {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-            50% { transform: translate3d(0, -12px, 0) rotate(1deg); }
-        }
-
-        .floating-logo {
-            animation: float 6s ease-in-out infinite;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080811">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>SEVEN Network | Community rewards on Solana</title>
+  <meta name="description" content="Explore SEVEN Network, open the Telegram Mini App, find the SEVEN App for Android, learn about tasks and verify the Solana token mint.">
+  
+  <link rel="canonical" href="https://sevennetwork.network/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SEVEN Network">
+  <meta property="og:url" content="https://sevennetwork.network/">
+  <meta property="og:title" content="SEVEN Network | Community rewards on Solana">
+  <meta property="og:description" content="Explore SEVEN Network, open the Telegram Mini App, find the SEVEN App for Android, learn about tasks and verify the Solana token mint.">
+  <meta property="og:image" content="https://sevennetwork.network/assets/seven-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gold SEVEN Network coin with violet circuitry against a starry sky">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sevennetwork.network/assets/seven-share.jpg">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/dm-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "SEVEN Network", "url": "https://sevennetwork.network/", "inLanguage": "en"}</script>
+  <script src="assets/site.js" defer></script>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
-
-    <!-- Sticky Navigation Header -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Brand Logo & Title -->
-            <a href="#" class="flex items-center gap-3 group">
-                <img src="Images/SEVENLOGO.png" alt="SEVEN Network" class="w-12 h-12 rounded-full object-cover border border-amber-500/30 group-hover:scale-105 transition-transform duration-300">
-                <span class="font-heading text-2xl font-bold tracking-wider bg-gradient-to-r from-amber-300 via-purple-300 to-cyan-400 bg-clip-text text-transparent">
-                    SEVEN NETWORK
-                </span>
-            </a>
-
-            <!-- Desktop Navigation Links -->
-            <nav class="hidden md:flex items-center gap-8 font-medium text-sm tracking-wide">
-                <a href="#" class="text-amber-400 hover:text-amber-300 transition-colors">Home</a>
-                <a href="" target="_blank" rel="noopener" class="text-slate-300 hover:text-cyan-400 transition-colors flex items-center gap-2">
-                    <i class="fa-solid fa-gamepad text-cyan-400"></i> Mining Game
-                </a>
-                <!--
-                <a href="https://t.me/SevenNetworkOfficial" target="_blank" rel="noopener" class="text-slate-300 hover:text-purple-400 transition-colors flex items-center gap-2">
-                    <i class="fa-brands fa-telegram text-purple-400"></i> Telegram
-                </a>
-                -->
-                <a href="https://x.com/SEVN_Network" target="_blank" rel="noopener" class="text-slate-300 hover:text-cyan-400 transition-colors flex items-center gap-2">
-                    <i class="fa-brands fa-x-twitter"></i> X (Twitter)
-                </a>
-                
-                <a href="https://www.youtube.com/@seven-network" target="_blank" rel="noopener" class="text-slate-300 hover:text-cyan-400 transition-colors flex items-center gap-2">
-                    <i class="fa-brands fa-youtube text-red-500"></i> YouTube
-                </a>
-                <a href="https://t.me/+u8u4UmR9JGRiZGUy" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl glass-card text-amber-400 hover:border-amber-400/50 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-headset"></i> Support
-                </a>
-            </nav>
-
-            <!-- Mobile Hamburger Button -->
-            <button id="mobile-menu-btn" type="button" title="Toggle Menu" class="md:hidden text-slate-300 hover:text-white p-2 text-xl focus:outline-none">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+<body class="main-page" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap mast">
+    <a href="#top" class="brand" aria-label="SEVEN Network home"><img alt="" width="46" height="46" src="assets/seven-96.webp"><span>SEVEN <b>NETWORK</b></span></a>
+    <button type="button" id="mobile-menu-btn" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" hidden><svg class="i i-menu" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="i i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <nav id="mobile-menu" aria-label="Primary"><a href="#guide">Get started</a>
+<a href="#seven-app">Android app</a>
+<a href="#ecosystem">Ecosystem</a>
+<a href="#token">Token</a>
+<a href="#community">Community</a>
+<a href="#updates">Updates</a>
+<a href="#help">Help</a></nav>
+    <a class="mini" href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer">Open SEVEN <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section aria-labelledby="headline" class="hero">
+    <div class="wrap lead">
+      <div class="pitch">
+        <div class="built"><svg aria-hidden="true" viewBox="0 0 26 21"><defs><linearGradient id="sol" x1="0" y1="1" x2=".3" y2="0"><stop stop-color="#9655ff"/><stop offset="1" stop-color="#45efc4"/></linearGradient></defs><path fill="url(#sol)" d="M5 1H26L21 6H0ZM0 8h21l5 5H5Zm5 7h21l-5 5H0Z"/></svg>Built on Solana</div>
+        <h1 id="headline">Welcome to<br><em>SEVEN</em> Network.</h1>
+        <p>SEVEN is a community rewards project on Solana. Start in Telegram or get the Android app.</p>
+        <div class="actions">
+          <a class="primary" href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer">
+            <svg class="i i-telegram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill='currentColor' stroke='none' d='M21.9 3.18c-.45-.34-1.04-.23-1.85.06L2.4 10.12c-1.23.49-1.4 1.28-.2 1.69l4.4 1.44 10.34-6.47c.45-.28.82-.09.49.22l-8.32 7.53-.3 4.37c.5 0 .78-.23 1.05-.5l2.15-2.08 4.57 3.36c.93.55 1.6.26 1.83-.86L22.12 4.7c.15-.73.11-1.2-.22-1.52Z'/></svg> <span>Open SEVEN<small>Telegram Mini App</small></span>
+          </a>
+          <a class="secondary standalone" href="https://apkpure.com/p/network.sevennetwork.app" rel="noreferrer">
+            <svg class="i i-android" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 9.2 4.9 5M16.6 9.2 19.1 5" stroke-width="1.5"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 10.7 0 0 1 22 0ZM7.2 12.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm9.6 0a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg> <span>SEVEN App<small>Android · APKPure</small></span>
+          </a>
         </div>
-
-        <!-- Mobile Dropdown Navigation Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-slate-800 px-6 py-6 space-y-4">
-            <a href="#" class="block text-amber-400 font-semibold">Home</a>
-            <a href="https://t.me/SEVEN_Coin_2026_bot" target="_blank" rel="noopener" class="block text-slate-300 hover:text-cyan-400">Mining Game</a>
-            <a href="https://x.com/SEVN_Network" target="_blank" rel="noopener" class="block text-slate-300 hover:text-cyan-400">X (Twitter)</a>
-            <a href="https://www.youtube.com/@seven-network" target="_blank" rel="noopener" class="block text-slate-300 hover:text-amber-400">YouTube</a>
-            <a href="https://www.tiktok.com/@sevn_network_official?_r=1&_t=ZS-99SOmDVbP2D" target="_blank" rel="noopener" class="block text-slate-300 hover:text-amber-400">TikTok</a>
-            <a href="https://t.me/SevenNetworkOfficial" target="_blank" rel="noopener" class="block text-slate-300 hover:text-purple-400">Official Telegram</a>
-            <a href="https://t.me/+vAL-4ex0tgk5N2Zi" target="_blank" rel="noopener" class="block text-slate-300 hover:text-purple-400">Telegram Arabic</a>
-            <a href="https://t.me/+Kxm3qXOMFKNhOGQy" target="_blank" rel="noopener" class="block text-slate-300 hover:text-amber-400">Free Support</a>
-            <a href="https://t.me/+u8u4UmR9JGRiZGUy" target="_blank" rel="noopener" class="block text-slate-300 hover:text-amber-400"> Paid Support</a>
-
+        <div class="fallback">
+          <a href="#guide">How it works <svg class="i i-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a href="https://telegram.org/apps" rel="noreferrer">Get Telegram <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </div>
-    </header>
+      </div>
+      <div class="orbit">
+        <picture><source media="(max-width: 920px)" srcset="assets/orbit-1000.webp"><img class="sky" width="1900" height="825" alt="" src="assets/orbit-1900.webp"></picture>
+        <img class="emblem" width="560" height="560" fetchpriority="high" src="assets/seven-560.webp"
+          srcset="assets/seven-360.webp 360w, assets/seven-560.webp 560w, assets/seven-880.webp 880w, assets/seven-1200.webp 1200w"
+          sizes="(max-width: 486px) 63vw, (max-width: 680px) 307px, (max-width: 948px) 313px, (max-width: 1400px) 33vw, 462px" alt="SEVEN Network coin with a polished gold 7 and violet circuit lines">
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+  <nav class="quick" aria-label="Explore SEVEN">
+  <a href="#ecosystem"><svg class="i i-layers" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Explore the ecosystem</span><svg class="i i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <a href="#token"><svg class="i i-coin" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='10'/><path d='M8 8h8l-6 9'/></svg><span>Learn about the token</span><svg class="i i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <a href="#community"><svg class="i i-people" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='9' cy='8' r='4'/><path d='M2 21v-2c0-6 14-6 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5v1'/></svg><span>Join the community</span><svg class="i i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</nav>
+<section id="guide" class="section" aria-labelledby="guide-title">
+  <div class="label">Get started</div>
+  <h2 id="guide-title">Your first task in SEVEN</h2>
+  <p class="sub">You’ll need a Telegram account. Here’s how to try the official channel task when it’s available. It requires no token purchase.</p>
+  <div class="guide-grid">
+    <ol class="steps">
+      <li><h3>Open the bot in Telegram</h3><p>Choose <a href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer">Open SEVEN</a> and check the username is <b>@SEVEN_Coin_2026_bot</b>. If a friend invited you, use their original referral link instead.</p></li>
+      <li><h3>Launch the Mini App</h3><p>Start the bot if Telegram asks. Use the Mini App button in its welcome message. If the button is missing, check the <a href="#help">help center</a> before continuing.</p></li>
+      <li><h3>Find the official channel</h3><p>Go to <b>Tasks</b>, then <b>Ambassadors</b> and <b>Partners</b>. Look for SEVEN Network Official. If the task has a reward, tap <b>Join</b>. Check the channel name is <b>@SevenNetworkOfficiall</b>.</p></li>
+      <li><h3>Join and check your result</h3><p>Join the channel in Telegram. Return to the same card and tap <b>Verify</b>. Look for <b>Claimed</b>. If the task or button is missing, see <a href="#help">Help</a>. Never pay to unlock this task.</p></li>
+    </ol>
+    <aside class="shots" aria-label="Mini App navigation examples">
+      <h3>Where to find Tasks</h3>
+      <p>These app screens are from October 2026. Your version may look different.</p>
+      <figure><figcaption>Home shortcuts</figcaption><img src="assets/app-home.webp" width="720" height="176" loading="lazy" alt="Tasks is the third shortcut, between Send and Profile."></figure>
+      <figure><figcaption>Bottom navigation</figcaption><img src="assets/app-navigation.webp" width="720" height="144" loading="lazy" alt="The third bottom tab, Tasks, is selected."></figure>
+      <figure><figcaption>Inside Tasks</figcaption><img src="assets/app-tasks.webp" width="736" height="112" loading="lazy" alt="Ambassadors is on the right of the task categories."></figure>
+      <div class="video"><svg class="i i-play" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='2' y='4' width='20' height='16' rx='3'/><path d='M10 9v6l5-3Z'/></svg> Video guide not yet available</div>
+    </aside>
+  </div>
+</section>
+<section id="seven-app" class="app-section" aria-labelledby="standalone-title">
+  <div class="app-panel">
+    <div class="app-identity">
+      <div class="app-mark" aria-hidden="true">
+        <img src="assets/seven-96.webp" width="96" height="96" alt="" loading="lazy">
+      </div>
+      <div>
+        <span class="platform"><svg class="i i-android" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 9.2 4.9 5M16.6 9.2 19.1 5" stroke-width="1.5"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 10.7 0 0 1 22 0ZM7.2 12.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm9.6 0a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg> For Android</span>
+        <h2 id="standalone-title">SEVEN App</h2>
+      </div>
+    </div>
+    <p class="app-desc">Get SEVEN Network from APKPure, a third-party app store.</p>
+    <div class="app-links">
+      <a class="app-install" href="https://apkpure.com/p/network.sevennetwork.app" rel="noreferrer"><svg class="i i-download" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg> Get it on APKPure <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <div class="app-alternative">On iPhone? <a href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer">Open in Telegram <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Main Hero Content Section -->
-    <main class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex-grow flex flex-col justify-center items-center text-center">
-        
-        <!-- Central Animated Circular Emblem -->
-        <div class="relative my-6 group rounded-full flex items-center justify-center">
-            <!-- Background Glow Element -->
-            <div class="absolute -inset-4 bg-gradient-to-r from-amber-500 via-purple-600 to-cyan-500 rounded-full blur-2xl opacity-40 group-hover:opacity-60 transition duration-1000"></div>
-            
-            <!-- Masked Circular Image Container -->
-            <div class="relative w-56 h-56 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-amber-400/30 shadow-2xl floating-logo glow-effect focus:outline-none select-none">
-                <!-- Updated scale class to scale-[1.15] for valid Tailwind rendering -->
-                <img src="Images/SEVENLOGO.png" alt="SEVEN Emblem" class="w-full h-full object-cover rounded-full scale-[1.15]">
-            </div>
-        </div>
+<section id="ecosystem" class="section" aria-labelledby="features-title">
+  <div class="label">Ecosystem</div>
+  <h2 id="features-title">Inside the Mini App</h2>
+  <p class="sub">Start with a task or explore the other tools. Features and conditions can vary by account. Check what’s available in your app.</p>
+  <div class="grid features"><article><svg class="i i-tasks" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='4' y='4' width='16' height='18' rx='3'/><rect fill='#141125' x='8' y='2' width='8' height='5' rx='2'/><path d='m8 14 2 2 5-5'/></svg><h3>Community tasks</h3><p>Choose a task and follow its instructions. Some tasks require a screenshot and approval. Check the status after you submit your work.</p></article>
+<article><svg class="i i-spark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg><h3>Mining and levels</h3><p>Mining is a timed reward session in the app. Your phone does not validate Solana transactions. Levels run from 1 to 77. Paid upgrades are optional.</p></article>
+<article><svg class="i i-people" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='9' cy='8' r='4'/><path d='M2 21v-2c0-6 14-6 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5v1'/></svg><h3>Friends and referrals</h3><p>Invite someone using your link from Friends. Keep the entire link intact. Check the Team Wallet and the app’s eligibility rules for team activity.</p></article>
+<article><svg class="i i-wheel" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='2'/><path d='M12 3v7m0 4v7m-9-9h7m4 0h7M6 6l4.5 4.5m3 3L18 18m-12 0 4.5-4.5m3-3L18 6'/></svg><h3>Daily rewards and Spin</h3><p>Look for available daily activities. Check the timer, any fee and the rules before spinning the wheel. The result can vary.</p></article>
+<article><svg class="i i-transfer" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-5-5m5 13H3l5 5"/></svg><h3>SEVEN Pay</h3><p>Send SEVEN between app accounts. Check the recipient, fee and amount they will receive. An internal transfer stays inside the app.</p></article>
+<article><svg class="i i-clock" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='10'/><path d='M12 6v6l4 2'/></svg><h3>Staking</h3><p>You set aside tokens for a period. Check the maturity date and release conditions for each stake. You may be unable to use the tokens during that time.</p></article>
+<article><svg class="i i-wallet" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V7H4a2 2 0 0 1 0-4h14v4M2 5v13q0 3 3 3h15v-5m1-5h-5a2 2 0 0 0 0 5h5Z"/></svg><h3>Solana withdrawals</h3><p>A request can reserve tokens during review. Check eligibility, fees and the receiving address. A pending request still needs confirmation.</p></article>
+<article><svg class="i i-news" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4q0 1 2 1h3l12 5V4L8 9H5q-2 0-2 1ZM8 9v6l2 6H6l-1-6"/></svg><h3>Advertising</h3><p>Channel owners can look under Tasks, Ambassadors, then Advertise. Review placement rules and pricing in the app. Check the status in My Campaigns. This website takes no payments.</p></article></div>
+</section>
+<section id="token" class="section" aria-labelledby="token-title">
+  <div class="label">Token information</div>
+  <h2 id="token-title">Check the SEVEN token</h2>
+  <p class="sub">A mint address identifies a token on Solana. Compare every character, including uppercase and lowercase letters, before using it.</p>
+  <div class="tokenbox">
+    <div class="token-head"><img src="assets/seven-96.webp" alt="" width="60" height="60" loading="lazy"><h3>SEVEN <small>Solana · SPL token · 9 decimals</small></h3></div>
+    <div class="mint-row">
+      <div><span>Solana mint address</span><code id="ca-text" dir="ltr" tabindex="0" translate="no">Ho3DNyGDTuKoFdA1bd6obE9xaL4RuStHUW1eLpodHS53</code></div>
+      <button id="copy" type="button" hidden><svg id="copy-icon" class="i i-copy" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='8' y='8' width='13' height='13' rx='3'/><path d='M15 5V4a1.9 1.9 0 0 0-2-2H5a3 3 0 0 0-3 3v8q0 2 2 2h1'/></svg> <span id="copy-text">Copy address</span></button>
+    </div>
+    <div role="status" id="feedback"></div>
+    <details class="compare" id="compare" hidden>
+      <summary>Compare a public mint address <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary>
+      <p id="compare-note">This checks the text on your device. A match cannot verify a website or transaction. Never paste a private key or recovery phrase.</p>
+      <label for="candidate">Public token mint</label>
+      <div class="compare-row">
+        <textarea id="candidate" dir="ltr" rows="2" placeholder="Paste a public mint address" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="120" aria-describedby="compare-note"></textarea>
+        <button type="button" class="secondary" id="clear">Clear</button>
+      </div>
+      <div id="match" role="status" aria-live="polite"></div>
+    </details>
+    <div class="checks">
+      <div><h3>About 5.78 million SEVEN</h3><p>Solscan reported this total supply on 29 December 2026. It includes locked tokens and can change.</p>
+      <a class="line" href="https://solscan.io/token/Ho3DNyGDTuKoFdA1bd6obE9xaL4RuStHUW1eLpodHS53" rel="noreferrer">Check supply on Solscan <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      <div><h3>4.2 million SEVEN scheduled</h3><p>Streamflow lists two releases of 2.1 million SEVEN each, on 29 June 2027 and 28 June 2028. This record covers SEVEN tokens.</p>
+      <a class="line" href="https://app.streamflow.finance/contract/solana/mainnet/5dFzEKb96A7i47wgF98fRrV7pBuujgbRox6WGnDua49B" rel="noreferrer">View token schedule <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    </div>
+    <div class="market"><a href="https://explorer.solana.com/address/Ho3DNyGDTuKoFdA1bd6obE9xaL4RuStHUW1eLpodHS53" rel="noreferrer">Solana Explorer <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a href="https://solscan.io/account/EW9akAzihzBhPh1kFWMrTyJmLAjGczJeKn5ni2YMj5tV" rel="noreferrer">Raydium pool record <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a href="https://dexscreener.com/solana/EW9akAzihzBhPh1kFWMrTyJmLAjGczJeKn5ni2YMj5tV" rel="noreferrer">SEVEN / SOL chart <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=Ho3DNyGDTuKoFdA1bd6obE9xaL4RuStHUW1eLpodHS53" rel="noreferrer">Raydium swap <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+    <small>Schedule checked 28 December 2026. Token prices can fall. You do not need to trade to open SEVEN. <a href="#risk">Read the risks.</a></small>
+  </div>
+</section>
+<section class="section" id="community" aria-labelledby="community-title">
+  <div class="label">Official links</div>
+  <h2 id="community-title">Join the community</h2>
+  <p class="sub">Use the channel for announcements and the groups for conversation. The announcements username ends in two lowercase Ls. The global chat ends in one.</p>
+  <div class="bot-list">
+    <a href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer"><svg class="i i-telegram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill='currentColor' stroke='none' d='M21.9 3.18c-.45-.34-1.04-.23-1.85.06L2.4 10.12c-1.23.49-1.4 1.28-.2 1.69l4.4 1.44 10.34-6.47c.45-.28.82-.09.49.22l-8.32 7.53-.3 4.37c.5 0 .78-.23 1.05-.5l2.15-2.08 4.57 3.36c.93.55 1.6.26 1.83-.86L22.12 4.7c.15-.73.11-1.2-.22-1.52Z'/></svg> <span>Open SEVEN <small>@SEVEN_Coin_2026_bot</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="app-directory" href="https://apkpure.com/p/network.sevennetwork.app" rel="noreferrer"><svg class="i i-android" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 9.2 4.9 5M16.6 9.2 19.1 5" stroke-width="1.5"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 10.7 0 0 1 22 0ZM7.2 12.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm9.6 0a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg> <span>SEVEN App <small>Android · APKPure</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a href="https://t.me/sevnnetwork_miner_bot" rel="noreferrer"><svg class="i i-spark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg><span>Mining bot listed by support <small>@sevnnetwork_miner_bot</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+  <p class="links-note">Already using a bot or an invitation? Keep using your original link so you stay on the same account path.</p>
+  <div class="grid directory"><a href="https://t.me/SevenNetworkOfficiall" rel="noreferrer"><svg class="i i-news" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4q0 1 2 1h3l12 5V4L8 9H5q-2 0-2 1ZM8 9v6l2 6H6l-1-6"/></svg><span>Read announcements<small>@SevenNetworkOfficiall</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://t.me/SevenNetworkOfficial" rel="noreferrer"><svg class="i i-world" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='10'/><ellipse cx='12' cy='12' rx='4' ry='10'/><path d='M2 12h20'/></svg><span>Join global chat<small>@SevenNetworkOfficial</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://t.me/SevenNetworkCommunity" rel="noreferrer"><svg class="i i-people" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='9' cy='8' r='4'/><path d='M2 21v-2c0-6 14-6 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5v1'/></svg><span>Join community<small>@SevenNetworkCommunity</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://t.me/+vAL-4ex0tgk5N2Zi" rel="noreferrer"><svg class="i i-telegram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill='currentColor' stroke='none' d='M21.9 3.18c-.45-.34-1.04-.23-1.85.06L2.4 10.12c-1.23.49-1.4 1.28-.2 1.69l4.4 1.44 10.34-6.47c.45-.28.82-.09.49.22l-8.32 7.53-.3 4.37c.5 0 .78-.23 1.05-.5l2.15-2.08 4.57 3.36c.93.55 1.6.26 1.83-.86L22.12 4.7c.15-.73.11-1.2-.22-1.52Z'/></svg><span>Join Arabic chat<small>Seven Network Arabic</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://t.me/SevenNetworkSupport" rel="noreferrer"><svg class="i i-help" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v5q0 4-5 4h-3M3 12h4v6H5q-2 0-2-2ZM21 12h-4v6h4"/></svg><span>Support updates<small>@SevenNetworkSupport</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://t.me/+Kxm3qXOMFKNhOGQy" rel="noreferrer"><svg class="i i-chat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 0 1-12 8.6L3 21l1.5-5A9 9 0 1 1 21 11ZM8 10h8m-8 4h5"/></svg><span>Ask for free help<small>Free support group</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://t.me/+u8u4UmR9JGRiZGUy" rel="noreferrer"><svg class="i i-people" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='9' cy='8' r='4'/><path d='M2 21v-2c0-6 14-6 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5v1'/></svg><span>Support group<small>Seven Network Support</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://x.com/SEVN_Network" rel="noreferrer"><svg class="i i-x" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h5L21 21h-5ZM21 3l-7.7 8.7M3 21l7.7-8.7"/></svg><span>Follow on X<small>@SEVN_Network</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://www.youtube.com/@seven-network" rel="noreferrer"><svg class="i i-youtube" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='2' y='5' width='20' height='14' rx='4'/><path fill='currentColor' stroke='none' d='M10 8.5v7l6-3.5Z'/></svg><span>Watch on YouTube<small>@seven-network</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="https://www.tiktok.com/@sevn_network_official" rel="noreferrer"><svg class="i i-tiktok" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h3c.3 3 2 4.6 5 4.8V11a9 9 0 0 1-5-1.7V16a6.5 6.5 0 1 1-7-6.5v3.1a3.4 3.4 0 1 0 4 3.4Z"/></svg><span>Watch on TikTok<small>@sevn_network_official</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+</section>
+<section id="updates" class="section updates" aria-labelledby="updates-title">
+  <div><div class="label">Project updates</div><h2 id="updates-title">News and roadmap</h2></div>
+  <div class="timeline">
+    
+    <article><h3>Follow project announcements</h3><p>Read release notes and confirmed dates in the official channel. Check there before trusting a message about an exchange listing or a new reward.</p>
+    <a class="line" href="https://t.me/SevenNetworkOfficiall" rel="noreferrer">Read announcements <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></article>
+  </div>
+</section>
 
-        <!-- Main Title -->
-        <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mt-4">
-            <span class="bg-gradient-to-r from-amber-300 via-purple-200 to-cyan-400 bg-clip-text text-transparent">
-                SEVEN NETWORK
-            </span>
-        </h1>
-
-        <!-- Subtitle Description -->
-        <p class="max-w-2xl text-base sm:text-xl text-slate-300 mt-4 leading-relaxed font-normal px-2">
-            Seven Network ($SEVEN) is a cosmic crypto ecosystem featuring an active mining bot and P2E games like Seven Snake on Telegram.
-        </p>
-
-        <!-- Call to Action Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 w-full max-w-lg">
-            <a href="https://raydium.io/swap/?inputMint=sol&outputMint=Ho3DNyGDTuKoFdA1bd6obE9xaL4RuStHUW1eLpodHS53" 
-               target="_blank" rel="noopener" 
-               class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold text-slate-900 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
-                <i class="fa-solid fa-right-left text-lg"></i>
-                Buy on Raydium
-            </a>
-
-            <a href="https://dexscreener.com/solana/EW9akAzihzBhPh1kFWMrTyJmLAjGczJeKn5ni2YMj5tV" 
-               target="_blank" rel="noopener" 
-               class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card font-bold text-slate-200 border border-purple-500/30 hover:border-purple-400 hover:text-white hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
-                <i class="fa-solid fa-chart-line text-purple-400 text-lg"></i>
-                DexScreener
-            </a>
-
-            <a href="https://share.google/dItHyoeGjclvpbA6Z" 
-               target="_blank" rel="noopener" 
-               class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card font-bold text-slate-200 border border-purple-500/30 hover:border-purple-400 hover:text-white hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
-                <i class="fa-solid fa-lock text-purple-400 text-lg"></i>
-                <span>Streamflow <span class="text-purple-400"> %60</span> Lockup 3 Years</span> 
-            </a> 
-        </div>
-
-        <!-- Contract Address Display Box with Copy Button -->
-        <div class="mt-8 w-full max-w-2xl">
-            <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 border border-slate-800">
-                <div class="flex items-center gap-2 overflow-hidden w-full sm:w-auto">
-                    <span class="text-xs uppercase tracking-widest font-semibold text-amber-400 px-2 py-1 rounded bg-amber-400/10 border border-amber-400/20 shrink-0">
-                        Contract
-                    </span>
-                    <span id="ca-text" class="font-mono text-xs sm:text-sm text-slate-300 truncate">
-                        ho3dnygdtukofda1bd6obe9xal4rusthuw1elpodhs53
-                    </span>
-                </div>
-                <button onclick="copyContractAddress()" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold tracking-wider transition-colors flex items-center justify-center gap-2 shrink-0">
-                    <i id="copy-icon" class="fa-regular fa-copy"></i>
-                    <span id="copy-text">Copy CA</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Tokenomics Information Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-6 mt-16 w-full max-w-5xl">
-            
-            <div class="glass-card neon-border-gold rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Total Supply</span>
-                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-amber-400">7,000,000 $SEVEN</span>
-            </div>
-
-            <div class="glass-card border border-purple-500/40 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-[0_0_15px_rgba(139,92,246,0.15)]">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Liquidity</span>
-                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-purple-300">Locked & Audited</span>
-            </div>
-
-            <div class="glass-card neon-border-cyan rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Network</span>
-                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-cyan-400">Solana SPL High Speed</span>
-            </div>
-
-            <div class="glass-card neon-border-cyan rounded-2xl p-6 flex flex-col items-center justify-center text-center">
-                <span class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">BURNT</span>
-                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-cyan-400">17.4323%</span>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Footer Section -->
-    <footer class="border-t border-slate-900 py-8 px-4 text-center text-xs text-slate-500 glass-nav mt-12">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <!-- Corrected nested paragraph syntax -->
-            <div class="text-left sm:text-center">
-                <p>&copy; 2026 Seven Network. All rights reserved.</p>
-            </div>
-            
-            <!-- Footer Quick Links 
-            <div class="flex items-center gap-6 text-sm">
-                <a href="https://t.me/SEVEN_Coin_2026_bot" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors"><i class="fa-solid fa-robot"></i> Mining Bot</a>
-                <a href="https://t.me/SevenNetworkOfficial" target="_blank" rel="noopener" class="hover:text-purple-400 transition-colors"><i class="fa-brands fa-telegram"></i> Telegram</a>
-                <a href="https://x.com/SEVN_Network" target="_blank" rel="noopener" class="hover:text-cyan-400 transition-colors"><i class="fa-brands fa-x-twitter"></i> X</a>
-            </div>
-            -->
-        </div>
-    </footer>
-
-    <!-- Client-Side JavaScript Functionality -->
-    <script>
-        // Toggle Mobile Dropdown Menu Visibility
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-
-        menuBtn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
-
-        // Copy Contract Address to Clipboard Functionality
-        function copyContractAddress() {
-            const contractAddress = "ho3dnygdtukofda1bd6obe9xal4rusthuw1elpodhs53";
-            navigator.clipboard.writeText(contractAddress).then(() => {
-                const copyText = document.getElementById('copy-text');
-                const copyIcon = document.getElementById('copy-icon');
-                
-                copyText.innerText = "Copied!";
-                copyIcon.className = "fa-solid fa-check text-green-400";
-
-                setTimeout(() => {
-                    copyText.innerText = "Copy CA";
-                    copyIcon.className = "fa-regular fa-copy";
-                }, 2000);
-            });
-        }
-    </script>
+  <section id="help" class="section help" aria-labelledby="help-title">
+    <div class="help-side">
+      <div class="label">Help center</div>
+      <h2 id="help-title">Common questions</h2>
+      <label class="search" hidden><svg class="i i-search" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='10.5' cy='10.5' r='7.5'/><path d='m16 16 5 5'/></svg><span class="sr">Search questions and answers</span><input type="search" autocomplete="off" maxlength="100" placeholder="Search questions" id="find" aria-controls="questions"></label>
+      <div class="result" role="status"></div>
+      <a class="line" href="https://t.me/+Kxm3qXOMFKNhOGQy" rel="noreferrer">Ask the free support group <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <p class="note">Keep personal details and login codes out of group chats.</p>
+    </div>
+    <div id="questions"><div class="category"><h3>Getting started</h3><details><summary>Do I need Telegram or a wallet? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>You can read this website without either. To follow the Mini App guide, sign in to Telegram. Opening the bot does not require a wallet connection on this website.</p></details><details><summary>How do I get the SEVEN App for Android? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Choose SEVEN App to open APKPure. Look for SEVEN Network and check the package name is network.sevennetwork.app. APKPure is a third-party store. If the details differ or the page will not load, use Open SEVEN to continue in Telegram. Avoid installation files sent in private messages.</p></details><details><summary>What if Open SEVEN does nothing? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Open this page in Safari or Chrome outside the social app. Check that Telegram is installed and up to date, then try the link again. If Telegram shows a different username, stop and check the link with support.</p></details><details><summary>What if the Mini App stays blank? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Check your connection, close the Mini App and reopen it from the bot. If it still fails, send support your phone model, Telegram version and a screenshot with private details hidden.</p></details></div>
+<div class="category"><h3>Account</h3><details><summary>Where is my previous balance? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Check that you are signed into the same Telegram account you used before. Creating another account will not move a balance. Contact support before trying to link accounts. Never send a login code.</p></details></div>
+<div class="category"><h3>Rewards</h3><details><summary>Why is a task still pending? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Some tasks need proof and manual review. Check the instructions and the task status. If it shows a pending review, wait for a decision. Avoid sending the same proof repeatedly.</p></details><details><summary>What if I cannot see Verify? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Check that you opened the channel from its task card in Ambassadors, under Partners. Verification depends on availability and the reward budget. If the option is missing, you can still read the channel. Do not pay anyone to activate it.</p></details><details><summary>Do I need to buy an upgrade? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>The basic mining session is free. Optional upgrades have a separate price. Paying for a level does not guarantee a profit or approval of a withdrawal.</p></details><details><summary>How should I use a referral link? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Start with the complete invitation from the person who invited you. A general website button cannot restore a missing invitation code. Never paste a code or wallet key into a public group.</p></details></div>
+<div class="category"><h3>Funds</h3><details><summary>When can I use tokens after staking? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Open your list of staking positions and check the maturity date and release conditions for that position. Different stakes can have different dates.</p></details><details><summary>What happens after I request a withdrawal? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>The amount can be reserved during review. Account checks and waiting periods can apply. Check the status before retrying. If a transfer shows as sent, use its transaction signature to check the Solana explorer.</p></details><details><summary>Where can I check fees? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Review the amount, fee, recipient and network on the current confirmation screen. Network costs can vary. For SEVEN Pay, check the amount remaining after the fee. Stop if anything is unclear.</p></details></div>
+<div class="category"><h3>Safety</h3><details><summary>What information can I share with support? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Describe the issue, time and device. Hide balances, personal information, account identifiers, codes and QR images in screenshots. Never send a password, private key, recovery phrase or verification code.</p></details></div></div>
+  </section>
+  <section class="safety" id="safety" aria-labelledby="safety-title">
+    <svg class="i i-shield" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/></svg>
+    <div>
+      <h2 id="safety-title">Keep your account safe</h2>
+      <p>Never share a recovery phrase, password, private key or login code. Ignore private messages offering to release funds. Check the full username before trusting a message.</p>
+      <details id="risk"><summary>Risk information <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>Token prices can change sharply. You can lose the full amount you spend. Rewards do not guarantee income, withdrawal approval or a future price. A blockchain transfer may be irreversible. Check current terms, fees and eligibility before you act.</p></details>
+      <details id="privacy"><summary>What happens to my data here? <svg class="i i-plus" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></summary><p>The help search and mint comparison run in your browser. This website does not send those entries to a server or ask you to connect a wallet. Hosting services may receive your IP address and the pages you request. Opening Telegram or another external link takes you to a separate service with its own data practices.</p></details>
+    </div>
+  </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div class="foot"><a href="#top" class="brand" aria-label="SEVEN Network home"><img alt="" width="46" height="46" src="assets/seven-96.webp"><span>SEVEN <b>NETWORK</b></span></a>
+    <nav aria-label="Footer">
+      <a href="#guide">Get started</a>
+      <a href="#seven-app">Android app</a>
+      <a href="#token">Token</a>
+      <a href="#community">Official links</a>
+      <a href="#updates">Updates</a>
+      <a href="#help">Help</a>
+      <a href="#risk">Risk</a>
+      <a href="#privacy">Site data</a>
+      
+      <a href="https://t.me/SevenNetworkSupport" rel="noreferrer">Support <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </nav>
+  </div>
+  <div class="bottom"><small>© <span id="year">2026</span> SEVEN Network</small><a href="#top">Back to top ↑</a></div>
+</div></footer>
 </body>
 </html>
