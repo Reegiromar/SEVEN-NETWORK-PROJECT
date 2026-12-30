@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "SEVEN Network", "url": "https://sevennetwork.network/", "inLanguage": "en"}</script>
   <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/assistant.css">
+  <script src="assets/assistant.js" defer></script>
 </head>
 <body class="main-page" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +43,8 @@
 <a href="#community">Community</a>
 <a href="#updates">Updates</a>
 <a href="#help">Help</a></nav>
-    <a class="mini" href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer">Open SEVEN <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="mini" id="ai-fallback" href="#help">Help center</a>
+    <button class="mini" type="button" id="ask-seven" aria-haspopup="dialog" aria-controls="seven-chat" hidden><svg class="i i-stars" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M9 3q1.6 8 9 10-7.4 1.2-9 10Q7.4 14.2 0 13 7.4 11 9 3ZM18 0q.6 5 5.8 5.8Q18.6 6.6 18 12q-.6-5.4-5.8-6.2Q17.4 5 18 0ZM20 15q.6 3.4 4 4-3.4.6-4 4-.6-3.4-4-4 3.4-.6 4-4Z"/></svg> SEVEN AI</button>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -52,7 +55,7 @@
         <h1 id="headline">Welcome to<br><em>SEVEN</em> Network.</h1>
         <p>SEVEN is a community rewards project on Solana. Start in Telegram or get the Android app.</p>
         <div class="actions">
-          <a class="primary" href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer">
+          <a class="primary" href="https://t.me/sevnnetwork_miner_bot" rel="noreferrer">
             <svg class="i i-telegram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill='currentColor' stroke='none' d='M21.9 3.18c-.45-.34-1.04-.23-1.85.06L2.4 10.12c-1.23.49-1.4 1.28-.2 1.69l4.4 1.44 10.34-6.47c.45-.28.82-.09.49.22l-8.32 7.53-.3 4.37c.5 0 .78-.23 1.05-.5l2.15-2.08 4.57 3.36c.93.55 1.6.26 1.83-.86L22.12 4.7c.15-.73.11-1.2-.22-1.52Z'/></svg> <span>Open SEVEN<small>Telegram Mini App</small></span>
           </a>
           <a class="secondary standalone" href="https://apkpure.com/p/network.sevennetwork.app" rel="noreferrer">
@@ -84,7 +87,7 @@
   <p class="sub">You’ll need a Telegram account. Here’s how to try the official channel task when it’s available. It requires no token purchase.</p>
   <div class="guide-grid">
     <ol class="steps">
-      <li><h3>Open the bot in Telegram</h3><p>Choose <a href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer">Open SEVEN</a> and check the username is <b>@SEVEN_Coin_2026_bot</b>. If a friend invited you, use their original referral link instead.</p></li>
+      <li><h3>Open the bot in Telegram</h3><p>Choose <a href="https://t.me/sevnnetwork_miner_bot" rel="noreferrer">Open SEVEN</a> and check the username is <b>@sevnnetwork_miner_bot</b>. If a friend invited you, use their original referral link instead.</p></li>
       <li><h3>Launch the Mini App</h3><p>Start the bot if Telegram asks. Use the Mini App button in its welcome message. If the button is missing, check the <a href="#help">help center</a> before continuing.</p></li>
       <li><h3>Find the official channel</h3><p>Go to <b>Tasks</b>, then <b>Ambassadors</b> and <b>Partners</b>. Look for SEVEN Network Official. If the task has a reward, tap <b>Join</b>. Check the channel name is <b>@SevenNetworkOfficiall</b>.</p></li>
       <li><h3>Join and check your result</h3><p>Join the channel in Telegram. Return to the same card and tap <b>Verify</b>. Look for <b>Claimed</b>. If the task or button is missing, see <a href="#help">Help</a>. Never pay to unlock this task.</p></li>
@@ -113,7 +116,7 @@
     <p class="app-desc">Get SEVEN Network from APKPure, a third-party app store.</p>
     <div class="app-links">
       <a class="app-install" href="https://apkpure.com/p/network.sevennetwork.app" rel="noreferrer"><svg class="i i-download" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg> Get it on APKPure <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-      <div class="app-alternative">On iPhone? <a href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer">Open in Telegram <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      <div class="app-alternative">On iPhone? <a href="https://t.me/sevnnetwork_miner_bot" rel="noreferrer">Open in Telegram <svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -170,11 +173,11 @@
   <h2 id="community-title">Join the community</h2>
   <p class="sub">Use the channel for announcements and the groups for conversation. The announcements username ends in two lowercase Ls. The global chat ends in one.</p>
   <div class="bot-list">
-    <a href="https://t.me/SEVEN_Coin_2026_bot" rel="noreferrer"><svg class="i i-telegram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill='currentColor' stroke='none' d='M21.9 3.18c-.45-.34-1.04-.23-1.85.06L2.4 10.12c-1.23.49-1.4 1.28-.2 1.69l4.4 1.44 10.34-6.47c.45-.28.82-.09.49.22l-8.32 7.53-.3 4.37c.5 0 .78-.23 1.05-.5l2.15-2.08 4.57 3.36c.93.55 1.6.26 1.83-.86L22.12 4.7c.15-.73.11-1.2-.22-1.52Z'/></svg> <span>Open SEVEN <small>@SEVEN_Coin_2026_bot</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a href="https://t.me/sevnnetwork_miner_bot" rel="noreferrer"><svg class="i i-telegram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill='currentColor' stroke='none' d='M21.9 3.18c-.45-.34-1.04-.23-1.85.06L2.4 10.12c-1.23.49-1.4 1.28-.2 1.69l4.4 1.44 10.34-6.47c.45-.28.82-.09.49.22l-8.32 7.53-.3 4.37c.5 0 .78-.23 1.05-.5l2.15-2.08 4.57 3.36c.93.55 1.6.26 1.83-.86L22.12 4.7c.15-.73.11-1.2-.22-1.52Z'/></svg> <span>Open SEVEN <small>@sevnnetwork_miner_bot</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     <a class="app-directory" href="https://apkpure.com/p/network.sevennetwork.app" rel="noreferrer"><svg class="i i-android" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 9.2 4.9 5M16.6 9.2 19.1 5" stroke-width="1.5"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 10.7 0 0 1 22 0ZM7.2 12.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm9.6 0a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg> <span>SEVEN App <small>Android · APKPure</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-    <a href="https://t.me/sevnnetwork_miner_bot" rel="noreferrer"><svg class="i i-spark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg><span>Mining bot listed by support <small>@sevnnetwork_miner_bot</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    
   </div>
-  <p class="links-note">Already using a bot or an invitation? Keep using your original link so you stay on the same account path.</p>
+  <p class="links-note">Have a referral link? Open the original invitation from your friend. If you need help with an existing account, contact support.</p>
   <div class="grid directory"><a href="https://t.me/SevenNetworkOfficiall" rel="noreferrer"><svg class="i i-news" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4q0 1 2 1h3l12 5V4L8 9H5q-2 0-2 1ZM8 9v6l2 6H6l-1-6"/></svg><span>Read announcements<small>@SevenNetworkOfficiall</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 <a href="https://t.me/SevenNetworkOfficial" rel="noreferrer"><svg class="i i-world" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='10'/><ellipse cx='12' cy='12' rx='4' ry='10'/><path d='M2 12h20'/></svg><span>Join global chat<small>@SevenNetworkOfficial</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 <a href="https://t.me/SevenNetworkCommunity" rel="noreferrer"><svg class="i i-people" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='9' cy='8' r='4'/><path d='M2 21v-2c0-6 14-6 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5v1'/></svg><span>Join community<small>@SevenNetworkCommunity</small></span><svg class="i i-out" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -238,5 +241,47 @@
   </div>
   <div class="bottom"><small>© <span id="year">2026</span> SEVEN Network</small><a href="#top">Back to top ↑</a></div>
 </div></footer>
+<dialog id="seven-chat" aria-labelledby="seven-title" aria-describedby="seven-mode" hidden>
+  <div class="sc-frame">
+    <div class="sc-head">
+      <img width="42" height="42" src="assets/seven-96.webp" alt="">
+      <div class="sc-brand"><h2 id="seven-title" dir="ltr">SEVEN AI</h2><span id="seven-mode"></span></div>
+      <label class="sc-lang"><svg class="i i-world" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='10'/><ellipse cx='12' cy='12' rx='4' ry='10'/><path d='M2 12h20'/></svg>
+        <select id="sc-language" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="ar" lang="ar">العربية</option>
+          <option value="badini" lang="kmr-Arab">بادینی</option>
+          <option value="sorani" lang="ckb">سۆرانی</option>
+        </select><svg class="i i-more" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
+      </label>
+      <button type="button" class="sc-icon" id="sc-close" aria-label="Close" autofocus><svg class="i i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div id="sc-scroll">
+      <section id="sc-home" aria-labelledby="sc-hi">
+        <h3 id="sc-hi" tabindex="-1"></h3><p id="sc-intro"></p>
+        <div class="sc-topics"></div>
+      </section>
+      <section id="sc-answer" aria-labelledby="sc-heading" hidden>
+        <button type="button" id="sc-back"><svg class="i i-back" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4l7-7m-7 7 7 7"/></svg><span></span></button>
+        <div class="sc-bubble">
+          <h3 tabindex="-1" id="sc-heading"></h3>
+          <p id="sc-text"></p>
+          <a id="sc-action" href="#help"><span></span><svg class="i i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <div class="sc-related"></div>
+      </section>
+    </div>
+    <div class="sc-foot">
+      <form id="sc-form" autocomplete="off">
+        <input id="sc-input" type="text" maxlength="180" enterkeyhint="send" dir="auto" aria-label="Ask about SEVEN" aria-describedby="sc-warning" autocomplete="off" spellcheck="false">
+        <button type="submit" class="sc-icon" id="sc-send" aria-label="Send"><svg class="i i-up" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+      </form>
+      <div class="sc-info"><span id="sc-warning"></span>
+        <button type="button" id="sc-support"><svg class="i i-help" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v5q0 4-5 4h-3M3 12h4v6H5q-2 0-2-2ZM21 12h-4v6h4"/></svg><span></span></button>
+      </div>
+    </div>
+  </div>
+  <template id="sc-symbols"><svg class="i i-telegram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill='currentColor' stroke='none' d='M21.9 3.18c-.45-.34-1.04-.23-1.85.06L2.4 10.12c-1.23.49-1.4 1.28-.2 1.69l4.4 1.44 10.34-6.47c.45-.28.82-.09.49.22l-8.32 7.53-.3 4.37c.5 0 .78-.23 1.05-.5l2.15-2.08 4.57 3.36c.93.55 1.6.26 1.83-.86L22.12 4.7c.15-.73.11-1.2-.22-1.52Z'/></svg><svg class="i i-android" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 9.2 4.9 5M16.6 9.2 19.1 5" stroke-width="1.5"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 18a11 10.7 0 0 1 22 0ZM7.2 12.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm9.6 0a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg><svg class="i i-tasks" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='4' y='4' width='16' height='18' rx='3'/><rect fill='#141125' x='8' y='2' width='8' height='5' rx='2'/><path d='m8 14 2 2 5-5'/></svg><svg class="i i-wallet" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V7H4a2 2 0 0 1 0-4h14v4M2 5v13q0 3 3 3h15v-5m1-5h-5a2 2 0 0 0 0 5h5Z"/></svg><svg class="i i-shield" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/></svg><svg class="i i-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg><svg class="i i-help" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v5q0 4-5 4h-3M3 12h4v6H5q-2 0-2-2ZM21 12h-4v6h4"/></svg><svg class="i i-people" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='9' cy='8' r='4'/><path d='M2 21v-2c0-6 14-6 14 0v2M16 4a4 4 0 0 1 0 8m2 3q4 1 4 5v1'/></svg><svg class="i i-spark" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg><svg class="i i-chat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 0 1-12 8.6L3 21l1.5-5A9 9 0 1 1 21 11ZM8 10h8m-8 4h5"/></svg><svg class="i i-coin" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='10'/><path d='M8 8h8l-6 9'/></svg><svg class="i i-phone" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x='5' y='1.9' width='14' height='20.2' rx='3'/><path d='M10 5h4m-3 14h2'/></svg></template>
+</dialog>
 </body>
 </html>
