@@ -140,20 +140,68 @@ document.querySelectorAll('a[href="#privacy"],a[href="#risk"]').forEach(a =>
 window.addEventListener('hashchange', () => openNote(location.hash));
 openNote(location.hash);
 
-// Highlight the current local section without rewriting links, redirects or referral parameters.
-if ('IntersectionObserver' in window) {
-  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
-  const visible = new Set();
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target.id);
-      else visible.delete(entry.target.id);
-    }
-    const current = links.find(link => visible.has(link.hash.slice(1)));
-    for (const link of links) {
-      if (link === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }, {rootMargin: '-112px 0px -30% 0px'});
-  for (const a of links) observer.observe(one(a.hash));
+// Let the browser handle anchors, focus, history and reduced motion. Account for
+// wrapped headers and the short landscape layout, where the masthead scrolls away.
+const bar = one('.bar');
+const html = document.documentElement;
+const anchors = Array.from(nav.querySelectorAll('a[href^="#"]'));
+const targets = Array.from(document.querySelectorAll('main section[id]')).filter(section =>
+  section.id === 'chart' || anchors.some(link => link.hash === '#' + section.id));
+let frame = 0;
+let landing = 0;
+function markCurrent() {
+  frame = 0;
+  let active = '';
+  for (const section of targets) {
+    if (section.getBoundingClientRect().top > landing + 4) break;
+    active = section.id === 'chart' ? 'token' : section.id;
+  }
+  for (const link of anchors) {
+    if (link.hash === '#' + active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+function queueMarker() {
+  if (!frame) frame = requestAnimationFrame(markCurrent);
+}
+function measureBar() {
+  const fixed = getComputedStyle(bar).position === 'sticky';
+  html.style.setProperty('--bar-height', (fixed ? bar.getBoundingClientRect().height : 0) + 'px');
+  landing = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
+  queueMarker();
+}
+if ('ResizeObserver' in window) new ResizeObserver(measureBar).observe(bar);
+window.addEventListener('resize',measureBar);
+window.addEventListener('pageshow',measureBar);
+window.addEventListener('scroll',queueMarker,{passive:true});
+measureBar();
+
+// The video link also works as a plain MP4 when native dialogs are unavailable.
+const guide = one('#guide-player');
+const play = one('.guide-play');
+if (guide && play && typeof guide.showModal === 'function') {
+  const film = guide.querySelector('video');
+  const error = guide.querySelector('.play-error');
+  play.setAttribute('aria-haspopup','dialog');
+  play.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    guide.showModal();
+    guide.scrollTop = 0;
+    if (!film.hasAttribute('src')) film.src = play.href;
+    else if (film.error) film.load();
+    film.play().catch(() => { if (film.error) error.hidden = false; });
+  });
+  film.addEventListener('error', () => { error.hidden = false; });
+  film.addEventListener('playing', () => { error.hidden = true; });
+  guide.querySelector('button').addEventListener('click', () => guide.close());
+  guide.addEventListener('click', event => {
+    if (event.target !== guide) return;
+    const box = guide.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) guide.close();
+  });
+  guide.addEventListener('close', () => {
+    film.pause();
+    play.focus({preventScroll:true});
+  });
 }
