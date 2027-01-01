@@ -12,7 +12,7 @@
   const plot = $('plot'), chart = $('history'), slider = $('sample');
   const empty = $('plot-empty'), status = $('chart-status'), retry = $('retry-chart');
   const choices = Array.from($('periods').querySelectorAll('button'));
-  const format = opts => new Intl.DateTimeFormat('en-GB', { ...opts, timeZone:'UTC', hourCycle:'h23' });
+  const format = opts => new Intl.DateTimeFormat(({en:'en-GB',sorani:'ckb',badini:'ckb',ar:'ar'})[langId], { ...opts, timeZone:'UTC', hourCycle:'h23' });
   const date = format({day:'numeric',month:'short',year:'numeric'});
   const day = format({day:'numeric',month:'short'});
   const time = format({hour:'2-digit',minute:'2-digit'});
@@ -38,7 +38,7 @@
     for (const row of rows) {
       if (!Array.isArray(row) || row.length < 6) throw Error('Invalid market response');
       const [s,open,hi,lo,close,volume] = row;
-      if (!Number.isSafeInteger(s) || s % 3600 !== 0 || s <= 0 || s*1000 > Date.now() + hour ||
+      if (!Number.isSafeInteger(s) || s % 3600 !== 0 || s <= 0 || s*1000 > Date.now() ||
           ![open,hi,lo,close].every(n => Number.isFinite(n) && n >= 1e-20 && n < 1e12) ||
           !Number.isFinite(volume) || volume < 0 || hi < Math.max(open,close) || lo > Math.min(open,close)) {
         throw Error('Invalid candle');
@@ -54,10 +54,10 @@
   function showStatus() {
     const last = raw[raw.length-1];
     retry.hidden = !offline;
-    if (busy) inform(checked ? 'Checking for a newer price…' : 'Contacting GeckoTerminal…','loading');
-    else if (offline) inform(checked ? 'Update unavailable. Last successful check ' + when(checked) : 'Price feed unavailable. Try again or check the sources below.','warning');
-    else if (!last || Date.now()-last.t > 2*hour) inform('Delayed data · Last reported hour ' + (last ? when(last.t) : 'unavailable'),'warning');
-    else inform('Checked ' + when(checked),'ok');
+    if (busy) inform(checked ? msg.loading : msg.loading,'loading');
+    else if (offline) inform(checked ? msg.last+' ' + when(checked) : msg.failed,'warning');
+    else if (!last || Date.now()-last.t > 2*hour) inform(msg.delayed+' ' + (last ? when(last.t) : msg.failed),'warning');
+    else inform(msg.checked+' ' + when(checked),'ok');
   }
   function svg(tag, attrs, parent = chart) {
     const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -74,11 +74,11 @@
     $('chart-price').textContent = money(p.close);
     badge.dataset.sign = pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
     badge.textContent = (pct > 0 ? '+' : '') + pct.toFixed(2) + '%';
-    badge.title = 'Change since the first available opening price in this period';
+    badge.title = msg.tip;
     const active = Date.now() >= p.t && Date.now()-p.t < hour;
-    $('chart-hour').textContent = (active ? 'Current hour' : 'Hour beginning') + ' · ' + when(p.t);
+    $('chart-hour').textContent = (active ? msg.current : msg.hour) + ' · ' + when(p.t);
     slider.value = String(index);
-    slider.setAttribute('aria-valuetext',money(p.close)+' per SEVEN, hour beginning '+when(p.t));
+    slider.setAttribute('aria-valuetext',money(p.close)+" · "+msg.hourly+' '+when(p.t));
     if (!recent) $('latest').hidden = false;
     if (recent && document.activeElement !== $('latest')) $('latest').hidden = true;
     marker.setAttribute('cx', x(p.t));
@@ -141,8 +141,8 @@
     $('latest').hidden = true;
     $('plot-tip').hidden = plot.hidden;
     if (plot.hidden) empty.firstElementChild.textContent = raw.length ?
-      'No reported prices in this period. Try a longer range.' :
-      busy || !offline ? 'Loading price history…' : 'No verified price data to display.';
+      msg.nohist :
+      busy || !offline ? msg.loading : msg.failed;
     else draw();
     showStatus();
   }
